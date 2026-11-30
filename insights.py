@@ -8,7 +8,7 @@ from utils import (cumulative, driver_colors, driver_stats, heading, load, point
 res, qual, cal = load()
 ds, colors = driver_stats(), driver_colors()
 gp = cal.set_index("round").gp
-heading("Insights")
+heading("More charts", "Four extra views of the season: title race, points per round, qualifying vs race, reliability.")
 t1, t2, t3, t4 = st.tabs(["Title race", "Points heatmap", "Qualifying vs race", "Reliability"])
 
 with t1:

@@ -174,8 +174,14 @@ def one(html):
     return "".join(line.strip() for line in html.splitlines())
 
 
-def heading(title, aside=""):
-    st.markdown(f'<div class="sh"><h2>{title}</h2><span>{aside}</span></div>', unsafe_allow_html=True)
+def heading(title, sub=""):
+    """Page title with an optional one-sentence subtitle that says what the page is for."""
+    st.markdown(f'<h2 class="pt">{title}</h2>' + (f'<p class="ps">{sub}</p>' if sub else ""), unsafe_allow_html=True)
+
+
+def subheading(title, sub=""):
+    """Section title inside a page."""
+    st.markdown(f'<h3 class="pt2">{title}</h3>' + (f'<p class="ps">{sub}</p>' if sub else ""), unsafe_allow_html=True)
 
 
 def text(html):
@@ -183,13 +189,8 @@ def text(html):
 
 
 def inject_css():
-    p = ROOT / "style.css"
-    if p.exists():
-        css = p.read_text(encoding="utf-8")
-    else:
-        b = _bundle()
-        css = zlib.decompress(base64.b64decode(b.CSS)).decode("utf-8") if b else ""
-    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    from theme import CSS
+    st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
 
 
 def page_path(name):
@@ -201,5 +202,5 @@ def finding(html):
     """A highlighted one-sentence takeaway under a chart."""
     st.markdown(
         '<div style="border-left:3px solid #e10600;background:#1f1f27;padding:12px 16px;border-radius:0 8px 8px 0;'
-        f'margin:8px 0 4px;font-size:16px;line-height:1.45"><b style="color:#e10600">Finding · </b>{html}</div>',
+        f'margin:8px 0 4px;font-size:17.5px;line-height:1.5;color:#fff"><b style="color:#ff4d45">In one sentence · </b>{html}</div>',
         unsafe_allow_html=True)

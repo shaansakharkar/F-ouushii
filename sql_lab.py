@@ -1,58 +1,9 @@
-"""SQL Lab: guided queries and a read-only SQL box over 76 seasons of Formula 1 history (SQLite, in memory)."""
-import base64
-import io
-import re
-import sqlite3
-import time
-import zlib
-
-import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from sql_queries import QUERIES
-from utils import ROOT, finding, heading, show, style, text
-
-TABLES = ["races", "circuits", "drivers", "constructors", "results", "status", "qualifying",
-          "driver_standings", "constructor_standings", "seasons"]
-
-
-def _table_csv(name):
-    p = ROOT / "data" / "history" / f"{name}.csv"
-    if p.exists():
-        return p.read_text(encoding="utf-8")
-    try:
-        import history_bundle
-        return zlib.decompress(base64.b64decode(history_bundle.CSV[name])).decode("utf-8")
-    except Exception:
-        return None
-
-
-@st.cache_resource
-def database():
-    con = sqlite3.connect(":memory:", check_same_thread=False)
-    for t in TABLES:
-        csv = _table_csv(t)
-        if csv is None:
-            return None
-        pd.read_csv(io.StringIO(csv), na_values=["\\N"]).to_sql(t, con, index=False)  # \N marks NULL in the source
-    con.execute("PRAGMA query_only = ON")
-    return con
-
-
-def run_sql(sql, limit=1000):
-    """Run a single read-only SELECT (or WITH ... SELECT) with a 5 second time limit."""
-    s = sql.strip().rstrip(";").strip()
-    if not re.match(r"(?is)^(select|with)\b", s) or ";" in s:
-        raise ValueError("Only a single SELECT query is allowed.")
-    con = database()
-    start = time.time()
-    con.set_progress_handler(lambda: 1 if time.time() - start > 5 else 0, 100000)
-    try:
-        return pd.read_sql_query(f"SELECT * FROM ({s}) LIMIT {int(limit)}", con)
-    finally:
-        con.set_progress_handler(None, 0)
-
+from sqldb import TABLES, database, run_sql
+from utils import finding, heading, show, style, text
 
 con = database()
 if con is None:
@@ -61,12 +12,11 @@ if con is None:
 
 n_seasons = run_sql("SELECT COUNT(*) AS n FROM seasons").n[0]
 n_results = run_sql("SELECT COUNT(*) AS n FROM results").n[0]
-heading("SQL Lab", f"{n_seasons} seasons · {n_results:,} race results")
-text("The same racing data lives in a relational database: ten linked tables covering every Grand Prix from 1950 to 2025. "
-     "Here it is queried with <b>SQL</b> (SQLite) using joins, CTEs, window functions and conditional aggregation. "
-     "Pick a business question, read the query, or write your own.")
+heading("SQL Lab", f"The same racing data in a database: {n_seasons} seasons and {n_results:,} race results, queried with SQL.")
+text("<b>How to use this page:</b> 1) pick a question in <i>Guided queries</i>; 2) read the SQL; 3) see the result and the one-sentence finding. "
+     "Or open <i>Write your own</i> to run a query yourself.")
 
-tab_guided, tab_own, tab_schema = st.tabs(["Guided queries", "Write your own", "Schema"])
+tab_guided, tab_own, tab_schema = st.tabs(["Guided queries", "Write your own", "Tables"])
 
 with tab_guided:
     titles = [q["title"] for q in QUERIES]

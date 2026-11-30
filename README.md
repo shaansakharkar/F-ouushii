@@ -31,15 +31,16 @@ When a championship is that close, every detail matters. I used the data to ask:
 ![SQL Lab](docs/screenshot_sql_lab.png)
 -->
 
-## What's in the app
-| Page | Purpose |
+## How the app is organised
+Start on **Start here**, then follow the numbered menu.
+
+| Menu | What it is |
 |---|---|
-| **Findings** | The five questions above, each with a chart, a one-sentence finding and a method note |
-| **Insights** | Title race with retirements marked, points heatmap, qualifying vs race, reliability |
-| **SQL Lab** | 7 guided queries and a read-only SQL box over 1950–2025 history (joins, CTEs, window functions) |
-| **Data & Methods** | Sources, cleaning pipeline, **live validation checks**, data dictionary, limitations |
-| **Website** | A designed, fully interactive presentation of the season |
-| **Dashboard · Standings · Drivers · Teams · Races · Compare** | Interactive exploration of every driver, team and race |
+| **Start here** | The question, the answer in 30 seconds (4 headline numbers) and a guide to the rest |
+| **1 · Findings** | Five questions, each with a chart, a one-sentence answer and a method note |
+| **2 · Explore** | Standings, any driver, any team, any race (circuit map, podium, results), a two-driver comparison and extra charts |
+| **3 · SQL Lab** | 7 guided queries and a read-only SQL box over 1950–2025 history (joins, CTEs, window functions) |
+| **4 · Data & Methods** | Sources, cleaning pipeline, **live validation checks**, data dictionary, limitations |
 
 ## Data and method
 * **2025 data** (599 race + sprint rows, 479 qualifying rows, 24 rounds, 21 drivers) from the open dataset by **toUpperCase78**, compiled from formula1.com.
@@ -64,14 +65,15 @@ Notebooks: `pip install jupyter matplotlib`, then open the files in `notebooks/`
 
 ## Project structure
 ```
-app.py                 navigation and entry point
-findings.py            the five findings            analysis.py   the calculations behind them
-sql_lab.py             SQL Lab page                 sql_queries.py the SQL
-methods.py             Data & Methods page          utils.py      data loading, helpers, charts
-website.py, overview.py, standings.py, drivers.py, teams.py, races.py, insights.py, compare.py   other pages
-bundle.py, history_bundle.py, site_bundle.py   embedded data, images and site (the app needs no data folder)
-notebooks/             01 cleaning + EDA, 02 SQL history
-data/raw, data/history original and history tables      docs/   charts used in this README
+app.py                  entry point and numbered menu          theme.py   the look
+start.py                Start here                             utils.py   data loading, helpers, charts
+findings.py             the five findings                      analysis.py the calculations behind them
+explore.py              runs standings.py, drivers.py, teams.py, races.py, compare.py, insights.py
+sql_lab.py              SQL Lab page      sqldb.py (database)  sql_queries.py (the SQL)
+methods.py              Data & Methods page
+bundle.py, history_bundle.py   embedded data and images (the app needs no data folder)
+notebooks/              01 cleaning + EDA, 02 SQL history
+data/raw, data/history  original and history tables            docs/   charts used in this README
 ```
 
 ## Limitations and next steps

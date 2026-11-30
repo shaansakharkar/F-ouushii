@@ -1,11 +1,11 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import car_img, driver_colors, driver_stats, heading, load, points_matrix, show, style, team_color, team_stats
+from utils import subheading, car_img, driver_colors, driver_stats, heading, load, points_matrix, show, style, team_color, team_stats
 
 res, qual, cal = load()
 ts, ds, colors = team_stats(), driver_stats(), driver_colors()
-heading("Teams")
+heading("Teams", "Pick a team to see its car, its drivers and how its points built up.")
 team = st.selectbox("Choose a team", list(ts.team))
 row = ts[ts.team == team].iloc[0]
 mates = ds[ds.team == team]
@@ -20,7 +20,7 @@ with right:
     a.metric("Points", int(row.points)); b.metric("Wins", int(row.wins)); c.metric("Rank", f"{list(ts.team).index(team) + 1} of {len(ts)}")
     st.markdown("**Drivers this season (by points):** " + ", ".join(f"{r.driver} ({r.points})" for r in mates.itertuples()))
 
-heading("Points by round")
+subheading("Points by round")
 pm = points_matrix()
 fig = go.Figure()
 for drv in mates.driver:
@@ -28,7 +28,7 @@ for drv in mates.driver:
 fig.update_layout(barmode="stack", xaxis_title="Round", yaxis_title="Points (race + sprint)")
 show(style(fig))
 
-heading("Constructors’ championship")
+subheading("Constructors’ championship")
 picked = st.multiselect("Teams", list(ts.team), default=list(ts.team[:5]))
 tm = res.groupby(["team", "round"]).points.sum().unstack(fill_value=0).reindex(columns=range(1, 25), fill_value=0).cumsum(axis=1)
 fig = go.Figure()

@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from analysis import places_gained, pole_vs_win, reliability_cost, sprint_effect, title_swing
-from utils import driver_colors, finding, heading, load, short, show, style, text
+from utils import driver_colors, finding, heading, load, short, show, style, subheading, text
 
 res, qual, cal = load()
 colors = driver_colors()
@@ -15,15 +15,14 @@ lost = p3["table"].sort_values("estimated_points_lost", ascending=False).head(3)
 
 
 def section(n, question):
-    st.markdown(f'<div class="k" style="margin-top:44px">Question {n}</div>'
-                f'<div style="font:700 26px/1.2 \'Titillium Web\';margin:2px 0 12px">{question}</div>', unsafe_allow_html=True)
+    st.markdown(f'<h3 class="qh"><span>Q{n}</span>{question}</h3>', unsafe_allow_html=True)
 
 
-heading("Findings", f"{rounds} races · 5 questions")
-text("<b>Goal:</b> go beyond the standings and use the race, sprint and qualifying data to explain <i>why</i> the 2025 "
-     "championship finished so close. Every number below is calculated live from the cleaned data (see <b>Data &amp; Methods</b>).")
+heading("Findings", f"Five questions about the {rounds}-race season. Each has a chart and a one-sentence answer.")
+text("<b>How to read this page:</b> the summary below gives the five answers; scroll down for the chart and method behind each one. "
+     "Every number is calculated live from the cleaned data (see <b>Data &amp; Methods</b>).")
 
-st.markdown("#### The answers at a glance")
+subheading("The five answers at a glance")
 st.markdown(
     f"1. **Qualifying matters a lot, but isn't everything:** pole won {p1['pole_wins']} of {p1['n']} races.\n"
     f"2. **Sprints narrowed the title race:** {short(p2['champion'])}'s margin shrank from {p2['margin_race']} to {p2['margin_official']} points.\n"

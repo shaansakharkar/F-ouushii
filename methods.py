@@ -5,7 +5,7 @@ import streamlit as st
 from utils import driver_stats, heading, load, text
 
 res, qual, cal = load()
-heading("Data & Methods", "how the data was prepared")
+heading("Data & Methods", "How the data was prepared, how it was checked, and what it cannot tell you.")
 text("Good analysis starts with trustworthy data. This page documents where the data comes from, every cleaning step, "
      "the checks that prove the totals are right, and what the data cannot tell you.")
 

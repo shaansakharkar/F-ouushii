@@ -1,12 +1,12 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import (cumulative, driver_colors, driver_img, driver_stats, heading, load, points_matrix, show, short, style,
+from utils import (subheading, cumulative, driver_colors, driver_img, driver_stats, heading, load, points_matrix, show, short, style,
                    team_color, text)
 
 res, qual, cal = load()
 ds = driver_stats().set_index("driver")
-heading("Drivers")
+heading("Drivers", "Pick a driver to see their season: points, wins, and how they started versus finished.")
 name = st.selectbox("Choose a driver", list(ds.index), format_func=lambda n: f"{n} · {ds.loc[n, 'team']}")
 d = ds.loc[name]
 colors = driver_colors()
@@ -25,7 +25,7 @@ with right:
     a, b = st.columns(2)
     a.metric("Average finish", d.avg_finish); b.metric("Average grid", d.avg_grid)
 
-heading("Points through the season")
+subheading("Points through the season")
 champ = ds.index[0]
 cum = cumulative()
 fig = go.Figure()
@@ -35,7 +35,7 @@ if name != champ and st.toggle(f"Compare with the champion ({short(champ)})", va
 fig.update_layout(xaxis_title="Round", yaxis_title="Cumulative points", hovermode="x unified")
 show(style(fig))
 
-heading("Round by round")
+subheading("Round by round")
 race = res[(res.driver == name) & (res.session == "Race")].merge(cal[["round", "gp"]], on="round").sort_values("round")
 sprint = res[(res.driver == name) & (res.session == "Sprint")].set_index("round").points
 race["sprint_pts"] = race["round"].map(sprint).fillna(0).astype(int)

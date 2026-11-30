@@ -2,11 +2,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import (driver_colors, driver_img, heading, img_uri, load, one, short, show, slug, style, team_color,
+from utils import (subheading, driver_colors, driver_img, heading, img_uri, load, one, short, show, slug, style, team_color,
                    track_img)
 
 res, qual, cal = load()
-heading("Races")
+heading("Races", "Slide through the 24 rounds: circuit map, podium, full results and qualifying.")
 labels = {int(r.round): f"R{int(r.round):02d} · {r.gp}" for r in cal.itertuples()}
 rnd = st.select_slider("Round", options=list(labels), value=max(labels), format_func=lambda r: f"R{r:02d}")
 c = cal[cal["round"] == rnd].iloc[0]
@@ -29,7 +29,7 @@ race = res[(res.round == rnd) & (res.session == "Race")].sort_values("position",
 sprint = res[(res.round == rnd) & (res.session == "Sprint")].sort_values("position", na_position="last")
 quali = qual[qual["round"] == rnd].sort_values("position")
 
-heading("Podium")
+subheading("Podium")
 cols = st.columns(3)
 for col, r in zip(cols, race.head(3).itertuples()):
     col.markdown(one(f"""<div class="pod" style="--c:{team_color(r.team)}"><img alt="" src="{img_uri(f'drivers/{slug(r.driver)}.jpg')}">

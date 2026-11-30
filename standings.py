@@ -5,7 +5,7 @@ from utils import driver_colors, driver_stats, heading, show, style, team_color,
 
 MODES = {"Official (race + sprint)": "All", "Race only": "Race", "Sprint only": "Sprint"}
 
-heading("Standings")
+heading("Standings", "Who finished where. Choose how points are counted, then look at drivers or constructors.")
 mode = MODES[st.radio("Points counted", list(MODES), horizontal=True)]
 tab_d, tab_t = st.tabs(["Drivers", "Constructors"])
 

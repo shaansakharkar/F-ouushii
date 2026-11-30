@@ -6,7 +6,7 @@
 * **Wrote 7 SQL queries** (joins, CTEs, window functions) over 76 seasons and 27,000+ race results to show 2025 was the **tightest championship finish since 1950** (0.47 % of the champion's points) and to quantify long-run trends (pole-to-win 37.6 % → 55.4 %; non-finish rate 61.5 % → 14.1 %).
 
 ## Fourth bullet (if the role is about dashboards)
-* **Built and deployed an 11-page interactive Streamlit app** (pandas, Plotly) with a Findings page, live validation checks, an in-browser SQL lab and documented methods and limitations, backed by two reproducible Jupyter notebooks.
+* **Built and deployed a guided interactive Streamlit app** (pandas, Plotly) with a Start page, a Findings page, an Explore section (standings, drivers, teams, races, driver comparison), an in-browser SQL lab and a Data & Methods page with live validation checks, backed by two reproducible Jupyter notebooks.
 
 ## One-line version
 Formula 1 2025 analysis: pandas cleaning + validation, SQL on 76 seasons, 5 findings, deployed Streamlit app (Python, SQL, Plotly).
